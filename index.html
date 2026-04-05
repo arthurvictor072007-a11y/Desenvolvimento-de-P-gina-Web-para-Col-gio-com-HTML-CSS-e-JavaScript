@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Colégio Futuro Brilhante</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        /* Cursos */
+        .cursos ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .cursos li {
+            background-color: #3498db;
+            color: white;
+            margin: 10px;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cursos li:hover {
+            background-color: #2980b9;
+        }
+
+        /* Área que aparece o conteúdo */
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Imagens */
+        .imagens img {
+            width: 250px;
+            height: 180px;
+            object-fit: cover;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        /* Formulário */
+        form {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: 20px auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Colégio Futuro Brilhante</h1>
+    <p>Educação de qualidade formando cidadãos para o futuro.</p>
+</header>
+
+<div class="container">
+
+    <!-- Cursos -->
+    <section class="cursos">
+        <h2>Cursos Oferecidos</h2>
+        <ul>
+            <li onclick="mostrarCurso('fundamental')">Ensino Fundamental</li>
+            <li onclick="mostrarCurso('medio')">Ensino Médio</li>
+            <li onclick="mostrarCurso('tecnico')">Ensino Técnico</li>
+        </ul>
+    </section>
+
+    <!-- Resultado aparece aqui -->
+    <div id="resultado">
+        <p>Clique em um curso para ver mais informações.</p>
+    </div>
+
+    <!-- Imagens -->
+    <section class="imagens">
+        <h2>Nossa Estrutura</h2>
+
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f">
+        <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30">
+    </section>
+
+    <!-- Formulário -->
+    <section class="formulario">
+        <h2>Agende uma Visita</h2>
+
+        <form>
+            <input type="text" placeholder="Nome" required>
+            <input type="email" placeholder="Email" required>
+            <input type="date" required>
+
+            <select required>
+                <option value="">Selecione o turno</option>
+                <option value="manha">Manhã</option>
+                <option value="tarde">Tarde</option>
+            </select>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+</div>
+
+<script>
+function mostrarCurso(curso) {
+    let texto = "";
+
+    if (curso === "fundamental") {
+        texto = "<h3>Ensino Fundamental</h3><p>Base educacional com foco em leitura, escrita e desenvolvimento social.</p>";
+    } 
+    else if (curso === "medio") {
+        texto = "<h3>Ensino Médio</h3><p>Preparação para o ENEM e vestibulares com ensino completo.</p>";
+    } 
+    else if (curso === "tecnico") {
+        texto = "<h3>Ensino Técnico</h3><p>Formação profissional com cursos voltados para o mercado de trabalho.</p>";
+    }
+
+    document.getElementById("resultado").innerHTML = texto;
+}
+</script>
+
+</body>
+</html>
